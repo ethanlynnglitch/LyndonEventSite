@@ -172,9 +172,18 @@ export function renderEvents(main, { query }) {
   form.addEventListener("submit", (event) => event.preventDefault());
   form.addEventListener("change", syncFromForm);
   form.addEventListener("input", debounce(syncFromForm, 200));
-  form.addEventListener("reset", () => {
-    // Reset fires before the fields are cleared, so read them on the next tick.
-    setTimeout(syncFromForm, 0);
+  form.addEventListener("reset", (resetEvent) => {
+    // The controls are rendered with the current filters as their defaults, so a
+    // native reset would restore them. Clear the fields explicitly instead.
+    resetEvent.preventDefault();
+    form.elements.q.value = "";
+    form.elements.category.value = "";
+    form.elements.city.value = "";
+    form.elements.from.value = "";
+    form.elements.to.value = "";
+    form.elements.sort.value = "date-asc";
+    form.elements.past.checked = false;
+    syncFromForm();
   });
 
   setTimeout(paint, 260);

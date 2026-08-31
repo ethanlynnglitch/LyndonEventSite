@@ -248,6 +248,10 @@ main {
   color: var(--accent-strong);
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .nav-badge {
   display: inline-grid;
   place-items: center;
