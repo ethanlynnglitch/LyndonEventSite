@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lyndon Events — Discover, host and join events</title>
+    <meta
+      name="description"
+      content="Lyndon Events is a frontend-only event management site: browse events, register for tickets and publish your own."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b5bd6'/%3E%3Ctext x='16' y='22' font-size='18' font-family='sans-serif' fill='white' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#/" aria-label="Lyndon Events home">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-name">Lyndon Events</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span class="sr-only">Toggle navigation</span>
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+          <a href="#/" data-nav="/">Home</a>
+          <a href="#/events" data-nav="/events">Events</a>
+          <a href="#/tickets" data-nav="/tickets">My tickets<span class="nav-badge" data-ticket-count hidden></span></a>
+          <a href="#/create" data-nav="/create">Create event</a>
+          <button class="theme-toggle" type="button" aria-pressed="false">
+            <span class="sr-only">Toggle dark mode</span>
+            <span class="theme-toggle-icon" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1"></main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand">Lyndon Events</p>
+          <p class="muted">A static, frontend-only event management demo. All data stays in your browser.</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="#/events">Browse events</a>
+          <a href="#/create">Host an event</a>
+          <a href="#/tickets">My tickets</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Modal host: dialogs are rendered here by js/modal.js -->
+    <div id="modal-root"></div>
+
+    <!-- Toast host: transient confirmations -->
+    <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
